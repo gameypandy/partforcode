@@ -11,12 +11,14 @@
     <a class="brand" href="#/lesson/html-intro">Learn Web</a>
     <div class="topbar-right">
       <a class="btn-link" href="tryit.html#/try/html-intro">Try It</a>
+      <a class="btn-link" href="#/about">About</a>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar">
       <div class="sidebar-title">Lessons</div>
+      <input id="searchBox" class="search" placeholder="Search lessons..." />
       <nav id="lessonNav" class="nav"></nav>
     </aside>
 
@@ -31,10 +33,11 @@
       <article id="lessonBody" class="lesson"></article>
 
       <footer class="footer">
-        <div>
+        <div class="pager">
           <button id="prevBtn" class="btn-secondary">← Prev</button>
           <button id="nextBtn" class="btn-secondary">Next →</button>
         </div>
+        <div class="hint">Tip: Use the search box to find lessons fast.</div>
       </footer>
     </main>
   </div>
