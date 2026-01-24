@@ -3,15 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Try It Editor</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Try It</title>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="tryit-body">
   <header class="topbar">
-    <a class="brand" href="index.html#/lesson/html-intro">← Back to lessons</a>
-    <div class="topbar-right">
-      <button id="runBtn" class="btn">Run ▶</button>
-    </div>
+    <a class="toplink" href="./index.html#/lesson/html-intro">← Back</a>
+    <button id="runBtn" class="btn">Run ▶</button>
   </header>
 
   <div class="tryit-layout">
@@ -21,7 +19,6 @@
         <button class="tab" data-tab="css">CSS</button>
         <button class="tab" data-tab="js">JavaScript</button>
       </div>
-
       <div class="panes">
         <textarea id="htmlCode" class="pane active" spellcheck="false"></textarea>
         <textarea id="cssCode" class="pane" spellcheck="false"></textarea>
@@ -32,15 +29,13 @@
     <section class="preview">
       <div class="preview-head">
         <span id="tryTitle">Output</span>
-        <div class="preview-actions">
-          <button id="resetBtn" class="btn-secondary">Reset</button>
-        </div>
+        <button id="resetBtn" class="btn2">Reset</button>
       </div>
-      <iframe id="resultFrame" class="result" title="Result"></iframe>
+      <iframe id="resultFrame" class="result"></iframe>
     </section>
   </div>
 
-  <script src="lessons.js"></script>
-  <script src="tryit.js"></script>
+  <script src="./lessons.js"></script>
+  <script src="./tryit.js"></script>
 </body>
 </html>
