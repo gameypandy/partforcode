@@ -3,46 +3,41 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Learn Web - Lessons</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Learn Web</title>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#/lesson/html-intro">Learn Web</a>
-    <div class="topbar-right">
-      <a class="btn-link" href="tryit.html#/try/html-intro">Try It</a>
-      <a class="btn-link" href="#/about">About</a>
-    </div>
+    <div class="brand">Learn Web</div>
+    <a class="toplink" href="./tryit.html#/try/html-intro">Try It</a>
   </header>
 
   <div class="layout">
     <aside class="sidebar">
       <div class="sidebar-title">Lessons</div>
-      <input id="searchBox" class="search" placeholder="Search lessons..." />
       <nav id="lessonNav" class="nav"></nav>
     </aside>
 
     <main class="content">
       <div class="content-head">
         <h1 id="lessonTitle">Loading…</h1>
-        <div class="content-actions">
-          <a id="tryLink" class="btn" href="tryit.html">Try It Yourself</a>
-        </div>
+        <a id="tryLink" class="btn" href="./tryit.html">Try It Yourself</a>
       </div>
 
       <article id="lessonBody" class="lesson"></article>
 
-      <footer class="footer">
-        <div class="pager">
-          <button id="prevBtn" class="btn-secondary">← Prev</button>
-          <button id="nextBtn" class="btn-secondary">Next →</button>
-        </div>
-        <div class="hint">Tip: Use the search box to find lessons fast.</div>
-      </footer>
+      <div class="footer">
+        <button id="prevBtn" class="btn2">← Prev</button>
+        <button id="nextBtn" class="btn2">Next →</button>
+      </div>
+
+      <!-- Debug panel (remove later) -->
+      <pre id="debug" class="debug">Debug: starting…</pre>
     </main>
   </div>
 
-  <script src="lessons.js"></script>
-  <script src="app.js"></script>
+  <!-- ORDER MATTERS -->
+  <script src="./lessons.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
