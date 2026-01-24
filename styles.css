@@ -1,4 +1,4 @@
-/* styles.css — clean “W3-ish” light theme */
+/* styles.css — FULL FILE (W3Schools-ish light theme + TryIt resizable split + divider) */
 
 :root{
   --bg:#ffffff;
@@ -6,21 +6,28 @@
   --muted:#6b7280;
   --border:#e5e7eb;
   --sidebar:#f8fafc;
+
   --brand:#16a34a;
   --btn:#2563eb;
   --btn2:#f3f4f6;
+
   --code:#0b1020;
+
+  /* TryIt split sizing (left panel width is set by JS to px) */
+  --left: 1fr;
 }
 
 *{box-sizing:border-box}
 html,body{height:100%}
+
 body{
   margin:0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   background:var(--bg);
   color:var(--text);
 }
 
+/* Top bar */
 .topbar{
   height:56px;
   display:flex;
@@ -35,7 +42,8 @@ body{
 }
 
 .brand{
-  font-weight:800;
+  font-weight:900;
+  letter-spacing:.2px;
 }
 .brand::before{
   content:"●";
@@ -45,10 +53,14 @@ body{
 
 .toplink{
   color:var(--btn);
-  font-weight:700;
+  font-weight:800;
   text-decoration:none;
 }
+.toplink:hover{
+  text-decoration:underline;
+}
 
+/* Layout */
 .layout{
   display:grid;
   grid-template-columns:280px 1fr;
@@ -86,6 +98,7 @@ body{
   background:#eef2ff;
 }
 
+/* Group labels (like “HTML”, “CSS”, “Catalog”, etc.) */
 .groupLabel{
   margin:14px 10px 6px;
   color:var(--muted);
@@ -112,23 +125,30 @@ body{
   text-decoration:none;
   padding:10px 12px;
   border-radius:12px;
-  font-weight:800;
+  font-weight:900;
   border:0;
+  cursor:pointer;
 }
+.btn:hover{ filter:brightness(1.03); }
 
 .btn2{
   background:var(--btn2);
   border:1px solid var(--border);
   padding:10px 12px;
   border-radius:12px;
-  font-weight:800;
+  font-weight:900;
   cursor:pointer;
 }
+.btn2:hover{ filter:brightness(1.02); }
 
 .lesson{
-  max-width:960px;
+  max-width:980px;
   line-height:1.7;
   margin-top:10px;
+}
+
+.lesson h2, .lesson h3{
+  margin-top:18px;
 }
 
 .lesson pre{
@@ -151,34 +171,82 @@ body{
   border-top:1px solid var(--border);
   display:flex;
   gap:10px;
+  flex-wrap:wrap;
 }
 
+/* Optional debug panel (if you still have it in index.html) */
 .debug{
   margin-top:14px;
   background:#111827;
   color:#e5e7eb;
   padding:10px;
   border-radius:12px;
-  max-width:960px;
+  max-width:980px;
   overflow:auto;
 }
 
+/* Nice tables in lessons (for Color Catalog) */
+.table{
+  width:100%;
+  border-collapse:collapse;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  background:#fff;
+}
+.table th, .table td{
+  border-bottom:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+  vertical-align:middle;
+}
+.table th{
+  background:#f3f4f6;
+  font-size:13px;
+  color:#111827;
+}
+.table tr:last-child td{ border-bottom:0; }
+.swatch{
+  width:46px;
+  height:22px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  display:inline-block;
+  vertical-align:middle;
+}
+
+/* -------------------- */
 /* TryIt page */
-.tryit-body{overflow:hidden}
+/* -------------------- */
+.tryit-body{
+  overflow:hidden;
+}
+
+/* Desktop: resizable split with divider in the middle
+   Layout is: [editor] [divider] [preview] */
 .tryit-layout{
   height:calc(100vh - 56px);
   display:grid;
-  grid-template-columns:1fr 1fr;
+
+  /* left is controlled by CSS var set by JS: --left: "520px" */
+  grid-template-columns: minmax(260px, var(--left)) 10px minmax(260px, 1fr);
 }
 
 .editor,.preview{
   min-width:0;
   display:flex;
   flex-direction:column;
-  border-right:1px solid var(--border);
 }
-.preview{border-right:0}
 
+.divider{
+  cursor: col-resize;
+  background:#e5e7eb;
+}
+.divider:hover{
+  background:#c7d2fe;
+}
+
+/* Tabs in editor */
 .tabs{
   display:flex;
   gap:8px;
@@ -186,13 +254,14 @@ body{
   border-bottom:1px solid var(--border);
   background:#fff;
 }
+
 .tab{
   padding:7px 10px;
   border:1px solid var(--border);
   border-radius:999px;
   background:#fff;
   cursor:pointer;
-  font-weight:800;
+  font-weight:900;
   color:var(--muted);
 }
 .tab.active{
@@ -201,7 +270,11 @@ body{
   background:#eef2ff;
 }
 
-.panes{flex:1;min-height:0}
+.panes{
+  flex:1;
+  min-height:0;
+}
+
 .pane{
   display:none;
   width:100%;
@@ -210,12 +283,14 @@ body{
   outline:none;
   resize:none;
   padding:12px;
+
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   font-size:13px;
-  background:#0b1020;
+
+  background:var(--code);
   color:#e5e7eb;
 }
-.pane.active{display:block}
+.pane.active{ display:block; }
 
 .preview-head{
   display:flex;
@@ -225,7 +300,7 @@ body{
   border-bottom:1px solid var(--border);
   background:#fff;
   color:var(--muted);
-  font-weight:800;
+  font-weight:900;
 }
 
 .result{
@@ -235,8 +310,17 @@ body{
   background:#fff;
 }
 
+/* Mobile: stack editor/preview, hide divider */
 @media (max-width: 980px){
-  .layout{grid-template-columns:1fr}
-  .sidebar{display:none}
-  .tryit-layout{grid-template-columns:1fr}
+  .layout{ grid-template-columns:1fr; }
+  .sidebar{ display:none; }
+
+  .tryit-layout{
+    display:flex;
+    flex-direction:column;
+    height:calc(100vh - 56px);
+  }
+  .divider{ display:none; }
+  .editor{ height:50%; }
+  .preview{ height:50%; }
 }
