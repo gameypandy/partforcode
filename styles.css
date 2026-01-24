@@ -1,46 +1,242 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Try It Editor</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body class="tryit-body">
-  <header class="topbar">
-    <a class="brand" href="index.html#/lesson/html-intro">← Back to lessons</a>
-    <div class="topbar-right">
-      <button id="runBtn" class="btn">Run ▶</button>
-    </div>
-  </header>
+/* styles.css — clean “W3-ish” light theme */
 
-  <div class="tryit-layout">
-    <section class="editor">
-      <div class="tabs">
-        <button class="tab active" data-tab="html">HTML</button>
-        <button class="tab" data-tab="css">CSS</button>
-        <button class="tab" data-tab="js">JavaScript</button>
-      </div>
+:root{
+  --bg:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --sidebar:#f8fafc;
+  --brand:#16a34a;
+  --btn:#2563eb;
+  --btn2:#f3f4f6;
+  --code:#0b1020;
+}
 
-      <div class="panes">
-        <textarea id="htmlCode" class="pane active" spellcheck="false"></textarea>
-        <textarea id="cssCode" class="pane" spellcheck="false"></textarea>
-        <textarea id="jsCode" class="pane" spellcheck="false"></textarea>
-      </div>
-    </section>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background:var(--bg);
+  color:var(--text);
+}
 
-    <section class="preview">
-      <div class="preview-head">
-        <span id="tryTitle">Output</span>
-        <div class="preview-actions">
-          <button id="resetBtn" class="btn-secondary">Reset</button>
-        </div>
-      </div>
-      <iframe id="resultFrame" class="result" title="Result"></iframe>
-    </section>
-  </div>
+.topbar{
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  background:#fff;
+  z-index:10;
+}
 
-  <script src="lessons.js"></script>
-  <script src="tryit.js"></script>
-</body>
-</html>
+.brand{
+  font-weight:800;
+}
+.brand::before{
+  content:"●";
+  color:var(--brand);
+  margin-right:10px;
+}
+
+.toplink{
+  color:var(--btn);
+  font-weight:700;
+  text-decoration:none;
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  min-height:calc(100vh - 56px);
+}
+
+.sidebar{
+  background:var(--sidebar);
+  border-right:1px solid var(--border);
+  padding:14px;
+  overflow:auto;
+}
+
+.sidebar-title{
+  color:var(--muted);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  margin:6px 0 10px;
+}
+
+.nav a{
+  display:block;
+  padding:10px 10px;
+  border-radius:10px;
+  text-decoration:none;
+  color:var(--text);
+  border:1px solid transparent;
+}
+.nav a:hover{
+  background:#eef2ff;
+}
+.nav a.active{
+  border-color:#c7d2fe;
+  background:#eef2ff;
+}
+
+.groupLabel{
+  margin:14px 10px 6px;
+  color:var(--muted);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+}
+
+.content{
+  padding:18px;
+  overflow:auto;
+}
+
+.content-head{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:flex-start;
+}
+
+.btn{
+  background:var(--btn);
+  color:#fff;
+  text-decoration:none;
+  padding:10px 12px;
+  border-radius:12px;
+  font-weight:800;
+  border:0;
+}
+
+.btn2{
+  background:var(--btn2);
+  border:1px solid var(--border);
+  padding:10px 12px;
+  border-radius:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.lesson{
+  max-width:960px;
+  line-height:1.7;
+  margin-top:10px;
+}
+
+.lesson pre{
+  background:var(--code);
+  color:#e5e7eb;
+  padding:12px;
+  border-radius:12px;
+  overflow:auto;
+}
+
+.lesson code{
+  background:#f3f4f6;
+  padding:2px 6px;
+  border-radius:8px;
+}
+
+.footer{
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+  display:flex;
+  gap:10px;
+}
+
+.debug{
+  margin-top:14px;
+  background:#111827;
+  color:#e5e7eb;
+  padding:10px;
+  border-radius:12px;
+  max-width:960px;
+  overflow:auto;
+}
+
+/* TryIt page */
+.tryit-body{overflow:hidden}
+.tryit-layout{
+  height:calc(100vh - 56px);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+
+.editor,.preview{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  border-right:1px solid var(--border);
+}
+.preview{border-right:0}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  padding:10px;
+  border-bottom:1px solid var(--border);
+  background:#fff;
+}
+.tab{
+  padding:7px 10px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:#fff;
+  cursor:pointer;
+  font-weight:800;
+  color:var(--muted);
+}
+.tab.active{
+  color:var(--text);
+  border-color:#c7d2fe;
+  background:#eef2ff;
+}
+
+.panes{flex:1;min-height:0}
+.pane{
+  display:none;
+  width:100%;
+  height:100%;
+  border:0;
+  outline:none;
+  resize:none;
+  padding:12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size:13px;
+  background:#0b1020;
+  color:#e5e7eb;
+}
+.pane.active{display:block}
+
+.preview-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px;
+  border-bottom:1px solid var(--border);
+  background:#fff;
+  color:var(--muted);
+  font-weight:800;
+}
+
+.result{
+  flex:1;
+  width:100%;
+  border:0;
+  background:#fff;
+}
+
+@media (max-width: 980px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .tryit-layout{grid-template-columns:1fr}
+}
