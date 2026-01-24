@@ -9,10 +9,14 @@
 <body class="tryit-body">
   <header class="topbar">
     <a class="toplink" href="./index.html#/lesson/html-intro">← Back</a>
-    <button id="runBtn" class="btn">Run ▶</button>
+
+    <div style="display:flex;gap:10px;align-items:center;">
+      <button id="openBtn" class="btn2">Open Output ↗</button>
+      <button id="runBtn" class="btn">Run ▶</button>
+    </div>
   </header>
 
-  <div class="tryit-layout">
+  <div class="tryit-layout" id="split">
     <section class="editor">
       <div class="tabs">
         <button class="tab active" data-tab="html">HTML</button>
@@ -25,6 +29,9 @@
         <textarea id="jsCode" class="pane" spellcheck="false"></textarea>
       </div>
     </section>
+
+    <!-- draggable divider -->
+    <div id="divider" class="divider" title="Drag to resize"></div>
 
     <section class="preview">
       <div class="preview-head">
