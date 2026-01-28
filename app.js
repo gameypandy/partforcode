@@ -16,6 +16,7 @@ try {
   const titleEl = document.getElementById("lessonTitle");
   const bodyEl = document.getElementById("lessonBody");
   const tryLink = document.getElementById("tryLink");
+  const topTryLink = document.getElementById("topTryLink");
   const prevBtn = document.getElementById("prevBtn");
   const nextBtn = document.getElementById("nextBtn");
 
@@ -66,6 +67,7 @@ try {
     titleEl.textContent = lesson.title;
     bodyEl.innerHTML = lesson.bodyHtml;
     tryLink.href = `./tryit.html#/try/${lesson.id}`;
+    if (topTryLink) topTryLink.href = `./tryit.html#/try/${lesson.id}`;
 
     setPrevNext(lesson.id);
     log("Showing lesson: " + lesson.id);
@@ -74,7 +76,7 @@ try {
   window.addEventListener("hashchange", route);
   if (!location.hash) location.hash = lessonUrl(lessons[0].id);
 
-  debug.textContent = "Debug: starting…";
+  if (debug) debug.textContent = "Debug: starting…";
   route();
 
 } catch (e) {
