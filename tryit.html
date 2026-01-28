@@ -10,7 +10,21 @@
   <header class="topbar">
     <a class="toplink" href="./index.html#/lesson/html-intro">← Back</a>
 
-    <div style="display:flex;gap:10px;align-items:center;">
+    <div class="topbar-actions">
+      <div class="theme-controls">
+        <label class="theme-label" for="themeSelect">Theme</label>
+        <select id="themeSelect" class="theme-select">
+          <option value="blue" selected>Blue</option>
+          <option value="emerald">Emerald</option>
+          <option value="purple">Purple</option>
+          <option value="sunset">Sunset</option>
+          <option value="custom">Custom</option>
+        </select>
+        <input id="themeCustom" class="theme-color" type="color" value="#2563eb" aria-label="Custom theme color" />
+      </div>
+    </div>
+
+    <div class="topbar-actions">
       <button id="openBtn" class="btn2">Open Output ↗</button>
       <button id="runBtn" class="btn">Run ▶</button>
     </div>
@@ -22,6 +36,14 @@
         <button class="tab active" data-tab="html">HTML</button>
         <button class="tab" data-tab="css">CSS</button>
         <button class="tab" data-tab="js">JavaScript</button>
+      </div>
+      <div class="assets-bar">
+        <div class="assets-title">Assets</div>
+        <label class="assets-upload">
+          Add files
+          <input id="assetInput" type="file" multiple />
+        </label>
+        <div id="assetList" class="assets-list"></div>
       </div>
       <div class="panes">
         <textarea id="htmlCode" class="pane active" spellcheck="false"></textarea>

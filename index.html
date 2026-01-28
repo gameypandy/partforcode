@@ -9,7 +9,20 @@
 <body>
   <header class="topbar">
     <div class="brand">Learn Web</div>
-    <a class="toplink" href="./tryit.html#/try/html-intro">Try It</a>
+    <div class="topbar-actions">
+      <div class="theme-controls">
+        <label class="theme-label" for="themeSelect">Theme</label>
+        <select id="themeSelect" class="theme-select">
+          <option value="blue" selected>Blue</option>
+          <option value="emerald">Emerald</option>
+          <option value="purple">Purple</option>
+          <option value="sunset">Sunset</option>
+          <option value="custom">Custom</option>
+        </select>
+        <input id="themeCustom" class="theme-color" type="color" value="#2563eb" aria-label="Custom theme color" />
+      </div>
+      <a id="topTryLink" class="toplink" href="./tryit.html#/try/welcome">Try It</a>
+    </div>
   </header>
 
   <div class="layout">
@@ -30,9 +43,6 @@
         <button id="prevBtn" class="btn2">← Prev</button>
         <button id="nextBtn" class="btn2">Next →</button>
       </div>
-
-      <!-- Debug panel (remove later) -->
-      <pre id="debug" class="debug">Debug: starting…</pre>
     </main>
   </div>
 
