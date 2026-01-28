@@ -4,51 +4,118 @@
 
 window.LESSONS = [
   // ============================
+  // START HERE
+  // ============================
+  {
+    id: "welcome",
+    group: "Start Here",
+    title: "Welcome",
+    bodyHtml: `
+      <p>Welcome to your W3Schools-style learning hub. Use the left menu to jump between HTML, CSS, JavaScript, and popular programming languages.</p>
+      <div class="callout">
+        <strong>Tip:</strong> Every lesson includes a starter example. Click <b>Try It Yourself</b> to edit the code and run it instantly.
+      </div>
+
+      <h2>What you can learn</h2>
+      <ul>
+        <li>HTML structure and semantic tags</li>
+        <li>CSS styling, colors, layout, and responsive design</li>
+        <li>JavaScript for interactivity and data</li>
+        <li>Programming languages like Python, Java, C++, C#, PHP, SQL, Ruby, Go, Rust, and more</li>
+      </ul>
+
+      <h2>Quick links</h2>
+      <div class="link-grid">
+        <a class="link-card" href="#/lesson/html-intro">
+          <strong>HTML</strong>
+          <small>Start building web pages</small>
+        </a>
+        <a class="link-card" href="#/lesson/css-intro">
+          <strong>CSS</strong>
+          <small>Style your pages</small>
+        </a>
+        <a class="link-card" href="#/lesson/js-intro">
+          <strong>JavaScript</strong>
+          <small>Add interactivity</small>
+        </a>
+        <a class="link-card" href="#/lesson/catalog-colors">
+          <strong>Color Gallery</strong>
+          <small>Names, hex, RGB</small>
+        </a>
+        <a class="link-card" href="#/lesson/python-intro">
+          <strong>Programming</strong>
+          <small>Popular languages</small>
+        </a>
+      </div>
+    `,
+    starter: {
+      html: `<h1>Welcome!</h1>\n<p>Open a lesson on the left, then click <strong>Try It Yourself</strong>.</p>\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n  <li>JavaScript</li>\n</ul>`,
+      css: `body{font-family:system-ui;padding:16px;line-height:1.6;}\nh1{color:#0b6e4f;}\nul{padding-left:18px;}`,
+      js: ``
+    }
+  },
+  {
+    id: "tryit-guide",
+    group: "Start Here",
+    title: "Try It Editor Guide",
+    bodyHtml: `
+      <p>The Try It editor lets you experiment with HTML, CSS, and JavaScript side-by-side.</p>
+      <ol>
+        <li>Choose a lesson</li>
+        <li>Click <b>Try It Yourself</b></li>
+        <li>Edit the code and hit <b>Run</b></li>
+      </ol>
+      <div class="callout">
+        <strong>Note:</strong> The editor runs HTML/CSS/JS in your browser. For other languages, we provide examples you can copy into your own tools.
+      </div>
+    `,
+    starter: {
+      html: `<h1>Try It Editor</h1>\n<p>Edit the HTML, CSS, and JavaScript tabs, then click Run.</p>\n<button id="hello">Say Hi</button>\n<p id="msg"></p>`,
+      css: `body{font-family:system-ui;padding:16px;}\nbutton{padding:10px 12px;border-radius:10px;border:1px solid #ddd;font-weight:900;cursor:pointer;}`,
+      js: `document.getElementById("hello").onclick=()=>{document.getElementById("msg").textContent="Hello from the editor!";};`
+    }
+  },
+
+  // ============================
   // CATALOG
   // ============================
   {
     id: "catalog-colors",
     group: "Catalog",
-    title: "Color Catalog (Names + Hex + RGB)",
+    title: "Color Gallery (Names + Hex + RGB)",
     bodyHtml: `
-      <p>This is a quick reference for popular CSS color names and their Hex/RGB values.</p>
-      <p>Tip: You can use color names (like <code>DodgerBlue</code>) or hex (like <code>#1E90FF</code>) in CSS.</p>
+      <p>This is a quick reference for popular CSS color names and their hex/RGB values.</p>
+      <p>Tip: Hex colors can be 6-digit (like <code>#000000</code>) or short 3-digit (like <code>#000</code>) when each pair repeats.</p>
 
       <h2>Colors</h2>
       <table class="table">
         <tr>
           <th>Swatch</th>
           <th>Name</th>
-          <th>Hex</th>
+          <th>Hex (6-digit)</th>
+          <th>Short Hex</th>
           <th>RGB</th>
         </tr>
 
-        <tr><td><span class="swatch" style="background:#000000"></span></td><td><code>Black</code></td><td><code>#000000</code></td><td><code>rgb(0, 0, 0)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#FFFFFF"></span></td><td><code>White</code></td><td><code>#FFFFFF</code></td><td><code>rgb(255, 255, 255)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#808080"></span></td><td><code>Gray</code></td><td><code>#808080</code></td><td><code>rgb(128, 128, 128)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#C0C0C0"></span></td><td><code>Silver</code></td><td><code>#C0C0C0</code></td><td><code>rgb(192, 192, 192)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#000000"></span></td><td><code>Black</code></td><td><code>#000000</code></td><td><code>#000</code></td><td><code>rgb(0, 0, 0)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#FFFFFF"></span></td><td><code>White</code></td><td><code>#FFFFFF</code></td><td><code>#FFF</code></td><td><code>rgb(255, 255, 255)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#808080"></span></td><td><code>Gray</code></td><td><code>#808080</code></td><td>—</td><td><code>rgb(128, 128, 128)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#C0C0C0"></span></td><td><code>Silver</code></td><td><code>#C0C0C0</code></td><td>—</td><td><code>rgb(192, 192, 192)</code></td></tr>
 
-        <tr><td><span class="swatch" style="background:#FF0000"></span></td><td><code>Red</code></td><td><code>#FF0000</code></td><td><code>rgb(255, 0, 0)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#800000"></span></td><td><code>Maroon</code></td><td><code>#800000</code></td><td><code>rgb(128, 0, 0)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#FFA500"></span></td><td><code>Orange</code></td><td><code>#FFA500</code></td><td><code>rgb(255, 165, 0)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#FFD700"></span></td><td><code>Gold</code></td><td><code>#FFD700</code></td><td><code>rgb(255, 215, 0)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#FFFF00"></span></td><td><code>Yellow</code></td><td><code>#FFFF00</code></td><td><code>rgb(255, 255, 0)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#808000"></span></td><td><code>Olive</code></td><td><code>#808000</code></td><td><code>rgb(128, 128, 0)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#FF0000"></span></td><td><code>Red</code></td><td><code>#FF0000</code></td><td><code>#F00</code></td><td><code>rgb(255, 0, 0)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#00FF00"></span></td><td><code>Lime</code></td><td><code>#00FF00</code></td><td><code>#0F0</code></td><td><code>rgb(0, 255, 0)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#0000FF"></span></td><td><code>Blue</code></td><td><code>#0000FF</code></td><td><code>#00F</code></td><td><code>rgb(0, 0, 255)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#FFFF00"></span></td><td><code>Yellow</code></td><td><code>#FFFF00</code></td><td><code>#FF0</code></td><td><code>rgb(255, 255, 0)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#00FFFF"></span></td><td><code>Cyan</code></td><td><code>#00FFFF</code></td><td><code>#0FF</code></td><td><code>rgb(0, 255, 255)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#FF00FF"></span></td><td><code>Magenta</code></td><td><code>#FF00FF</code></td><td><code>#F0F</code></td><td><code>rgb(255, 0, 255)</code></td></tr>
 
-        <tr><td><span class="swatch" style="background:#00FF00"></span></td><td><code>Lime</code></td><td><code>#00FF00</code></td><td><code>rgb(0, 255, 0)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#008000"></span></td><td><code>Green</code></td><td><code>#008000</code></td><td><code>rgb(0, 128, 0)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#008080"></span></td><td><code>Teal</code></td><td><code>#008080</code></td><td><code>rgb(0, 128, 128)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#00FFFF"></span></td><td><code>Cyan</code></td><td><code>#00FFFF</code></td><td><code>rgb(0, 255, 255)</code></td></tr>
-
-        <tr><td><span class="swatch" style="background:#87CEEB"></span></td><td><code>SkyBlue</code></td><td><code>#87CEEB</code></td><td><code>rgb(135, 206, 235)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#1E90FF"></span></td><td><code>DodgerBlue</code></td><td><code>#1E90FF</code></td><td><code>rgb(30, 144, 255)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#0000FF"></span></td><td><code>Blue</code></td><td><code>#0000FF</code></td><td><code>rgb(0, 0, 255)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#000080"></span></td><td><code>Navy</code></td><td><code>#000080</code></td><td><code>rgb(0, 0, 128)</code></td></tr>
-
-        <tr><td><span class="swatch" style="background:#800080"></span></td><td><code>Purple</code></td><td><code>#800080</code></td><td><code>rgb(128, 0, 128)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#FF00FF"></span></td><td><code>Magenta</code></td><td><code>#FF00FF</code></td><td><code>rgb(255, 0, 255)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#FFC0CB"></span></td><td><code>Pink</code></td><td><code>#FFC0CB</code></td><td><code>rgb(255, 192, 203)</code></td></tr>
-        <tr><td><span class="swatch" style="background:#A52A2A"></span></td><td><code>Brown</code></td><td><code>#A52A2A</code></td><td><code>rgb(165, 42, 42)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#FFA500"></span></td><td><code>Orange</code></td><td><code>#FFA500</code></td><td>—</td><td><code>rgb(255, 165, 0)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#1E90FF"></span></td><td><code>DodgerBlue</code></td><td><code>#1E90FF</code></td><td>—</td><td><code>rgb(30, 144, 255)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#87CEEB"></span></td><td><code>SkyBlue</code></td><td><code>#87CEEB</code></td><td>—</td><td><code>rgb(135, 206, 235)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#008000"></span></td><td><code>Green</code></td><td><code>#008000</code></td><td>—</td><td><code>rgb(0, 128, 0)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#800080"></span></td><td><code>Purple</code></td><td><code>#800080</code></td><td>—</td><td><code>rgb(128, 0, 128)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#FFC0CB"></span></td><td><code>Pink</code></td><td><code>#FFC0CB</code></td><td>—</td><td><code>rgb(255, 192, 203)</code></td></tr>
+        <tr><td><span class="swatch" style="background:#A52A2A"></span></td><td><code>Brown</code></td><td><code>#A52A2A</code></td><td>—</td><td><code>rgb(165, 42, 42)</code></td></tr>
       </table>
 
       <h2>Try it</h2>
@@ -674,6 +741,201 @@ document.getElementById("load").onclick=async()=>{
   const data=await res.json();
   document.getElementById("out").textContent=JSON.stringify(data,null,2);
 };`
+    }
+  },
+
+  // ============================
+  // PROGRAMMING LANGUAGES
+  // ============================
+  {
+    id: "python-intro",
+    group: "Programming",
+    title: "Python Basics",
+    bodyHtml: `
+      <p>Python is a readable, general-purpose language used in data, web, automation, and AI.</p>
+      <pre><code>name = "Ada"
+for i in range(3):
+    print(f"Hello, {name}!")</code></pre>
+      <p>Use Python for scripting, data analysis, and APIs.</p>
+    `,
+    starter: {
+      html: `<h1>Python</h1>\n<pre><code>name = "Ada"\nfor i in range(3):\n    print(f"Hello, {name}!")</code></pre>\n<p>This editor runs HTML/CSS/JS. Use it to read or share snippets.</p>`,
+      css: `body{font-family:system-ui;padding:16px;}\npre{background:#0b1020;color:#e5e7eb;padding:12px;border-radius:12px;}`,
+      js: ``
+    }
+  },
+  {
+    id: "sql-intro",
+    group: "Programming",
+    title: "SQL Basics",
+    bodyHtml: `
+      <p>SQL (Structured Query Language) is used to read and write data in databases.</p>
+      <pre><code>SELECT name, score
+FROM students
+WHERE score &gt; 90
+ORDER BY score DESC;</code></pre>
+    `,
+    starter: {
+      html: `<h1>SQL</h1>\n<pre><code>SELECT name, score\nFROM students\nWHERE score &gt; 90\nORDER BY score DESC;</code></pre>`,
+      css: `body{font-family:system-ui;padding:16px;}\npre{background:#0b1020;color:#e5e7eb;padding:12px;border-radius:12px;}`,
+      js: ``
+    }
+  },
+  {
+    id: "java-intro",
+    group: "Programming",
+    title: "Java Basics",
+    bodyHtml: `
+      <p>Java is a strongly typed, object-oriented language used for Android and backend services.</p>
+      <pre><code>public class Main {
+  public static void main(String[] args) {
+    System.out.println("Hello, Java!");
+  }
+}</code></pre>
+    `,
+    starter: {
+      html: `<h1>Java</h1>\n<pre><code>public class Main {\n  public static void main(String[] args) {\n    System.out.println("Hello, Java!");\n  }\n}</code></pre>`,
+      css: `body{font-family:system-ui;padding:16px;}\npre{background:#0b1020;color:#e5e7eb;padding:12px;border-radius:12px;}`,
+      js: ``
+    }
+  },
+  {
+    id: "cpp-intro",
+    group: "Programming",
+    title: "C++ Basics",
+    bodyHtml: `
+      <p>C++ is a powerful language for systems, games, and performance-critical apps.</p>
+      <pre><code>#include &lt;iostream&gt;
+int main() {
+  std::cout &lt;&lt; "Hello, C++!" &lt;&lt; std::endl;
+  return 0;
+}</code></pre>
+    `,
+    starter: {
+      html: `<h1>C++</h1>\n<pre><code>#include &lt;iostream&gt;\nint main() {\n  std::cout &lt;&lt; "Hello, C++!" &lt;&lt; std::endl;\n  return 0;\n}</code></pre>`,
+      css: `body{font-family:system-ui;padding:16px;}\npre{background:#0b1020;color:#e5e7eb;padding:12px;border-radius:12px;}`,
+      js: ``
+    }
+  },
+  {
+    id: "csharp-intro",
+    group: "Programming",
+    title: "C# Basics",
+    bodyHtml: `
+      <p>C# is used for .NET apps, games with Unity, and backend services.</p>
+      <pre><code>using System;
+
+class Program {
+  static void Main() {
+    Console.WriteLine("Hello, C#!");
+  }
+}</code></pre>
+    `,
+    starter: {
+      html: `<h1>C#</h1>\n<pre><code>using System;\n\nclass Program {\n  static void Main() {\n    Console.WriteLine("Hello, C#!");\n  }\n}</code></pre>`,
+      css: `body{font-family:system-ui;padding:16px;}\npre{background:#0b1020;color:#e5e7eb;padding:12px;border-radius:12px;}`,
+      js: ``
+    }
+  },
+  {
+    id: "php-intro",
+    group: "Programming",
+    title: "PHP Basics",
+    bodyHtml: `
+      <p>PHP is a server-side language for web development.</p>
+      <pre><code>&lt;?php
+$name = "Ada";
+echo "Hello, $name!";
+?&gt;</code></pre>
+    `,
+    starter: {
+      html: `<h1>PHP</h1>\n<pre><code>&lt;?php\n$name = "Ada";\necho "Hello, $name!";\n?&gt;</code></pre>`,
+      css: `body{font-family:system-ui;padding:16px;}\npre{background:#0b1020;color:#e5e7eb;padding:12px;border-radius:12px;}`,
+      js: ``
+    }
+  },
+  {
+    id: "ruby-intro",
+    group: "Programming",
+    title: "Ruby Basics",
+    bodyHtml: `
+      <p>Ruby is a friendly language known for Rails web apps.</p>
+      <pre><code>name = "Ada"
+3.times { puts "Hello, #{name}!" }</code></pre>
+    `,
+    starter: {
+      html: `<h1>Ruby</h1>\n<pre><code>name = "Ada"\n3.times { puts "Hello, #{name}!" }</code></pre>`,
+      css: `body{font-family:system-ui;padding:16px;}\npre{background:#0b1020;color:#e5e7eb;padding:12px;border-radius:12px;}`,
+      js: ``
+    }
+  },
+  {
+    id: "go-intro",
+    group: "Programming",
+    title: "Go Basics",
+    bodyHtml: `
+      <p>Go (Golang) is fast, simple, and great for backend services.</p>
+      <pre><code>package main
+
+import "fmt"
+
+func main() {
+  fmt.Println("Hello, Go!")
+}</code></pre>
+    `,
+    starter: {
+      html: `<h1>Go</h1>\n<pre><code>package main\n\nimport "fmt"\n\nfunc main() {\n  fmt.Println("Hello, Go!")\n}</code></pre>`,
+      css: `body{font-family:system-ui;padding:16px;}\npre{background:#0b1020;color:#e5e7eb;padding:12px;border-radius:12px;}`,
+      js: ``
+    }
+  },
+  {
+    id: "rust-intro",
+    group: "Programming",
+    title: "Rust Basics",
+    bodyHtml: `
+      <p>Rust focuses on safety and performance without a garbage collector.</p>
+      <pre><code>fn main() {
+  println!("Hello, Rust!");
+}</code></pre>
+    `,
+    starter: {
+      html: `<h1>Rust</h1>\n<pre><code>fn main() {\n  println!(\"Hello, Rust!\");\n}</code></pre>`,
+      css: `body{font-family:system-ui;padding:16px;}\npre{background:#0b1020;color:#e5e7eb;padding:12px;border-radius:12px;}`,
+      js: ``
+    }
+  },
+  {
+    id: "swift-intro",
+    group: "Programming",
+    title: "Swift Basics",
+    bodyHtml: `
+      <p>Swift is used for iOS, iPadOS, and macOS apps.</p>
+      <pre><code>let name = "Ada"
+for _ in 1...3 {
+  print("Hello, \\(name)!")
+}</code></pre>
+    `,
+    starter: {
+      html: `<h1>Swift</h1>\n<pre><code>let name = "Ada"\nfor _ in 1...3 {\n  print(\"Hello, \\(name)!\")\n}</code></pre>`,
+      css: `body{font-family:system-ui;padding:16px;}\npre{background:#0b1020;color:#e5e7eb;padding:12px;border-radius:12px;}`,
+      js: ``
+    }
+  },
+  {
+    id: "typescript-intro",
+    group: "Programming",
+    title: "TypeScript Basics",
+    bodyHtml: `
+      <p>TypeScript adds types to JavaScript for safer, scalable apps.</p>
+      <pre><code>type User = { name: string };
+const user: User = { name: "Ada" };
+console.log(user.name);</code></pre>
+    `,
+    starter: {
+      html: `<h1>TypeScript</h1>\n<pre><code>type User = { name: string };\nconst user: User = { name: "Ada" };\nconsole.log(user.name);</code></pre>`,
+      css: `body{font-family:system-ui;padding:16px;}\npre{background:#0b1020;color:#e5e7eb;padding:12px;border-radius:12px;}`,
+      js: ``
     }
   }
 ];
